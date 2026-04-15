@@ -1,0 +1,10 @@
+name = "twin_prime_proof"
+version = "0.1.0"
+defaultTargets = ["twin_prime_proof"]
+
+[[lean_lib]]
+name = "TwinPrimeProof"
+
+[[lean_exe]]
+name = "twin_prime_proof"
+root = "Main"
