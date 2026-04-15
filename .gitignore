@@ -1,0 +1,22 @@
+.venv/
+.claude/settings.local.json
+__pycache__/
+*.pyc
+deps/
+
+# Output data (regenerable via scripts)
+output/*.npz
+
+# Keep output plots (they tell the story)
+# output/*.png is tracked
+
+# Lean build artifacts
+.lake/
+lean_proof/.lake/
+lean_proof/build/
+
+# Stray Lean files from failed init (root level)
+/LeanProof/
+/LeanProof.lean
+/lakefile.toml
+/lean-toolchain
