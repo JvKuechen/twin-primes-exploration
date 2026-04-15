@@ -3,18 +3,18 @@
 ## 1. Setup
 
 Let $\mathcal{F}$ denote the set of integers representable as $a^2 + b^4$ with $a, b > 0$. Define:
-$$\pi_{\mathcal{F}}(x) = \#\{p \leq x : p \text{ prime}, p \in \mathcal{F}\}$$
+$$\pi_{\mathcal{F}}(x) = |\{p \leq x : p \text{ prime}, p \in \mathcal{F}\}$$
 
 By Friedlander-Iwaniec [FI98]:
 $$\pi_{\mathcal{F}}(x) \sim C_{\mathcal{F}} \cdot \frac{x^{3/4}}{\log x}$$
 
 For a residue class $a \pmod{q}$ with $(a, q) = 1$, define:
-$$\pi_{\mathcal{F}}(x; q, a) = \#\{p \leq x : p \text{ prime}, p \in \mathcal{F}, p \equiv a \pmod{q}\}$$
+$$\pi_{\mathcal{F}}(x; q, a) = |\{p \leq x : p \text{ prime}, p \in \mathcal{F}, p \equiv a \pmod{q}\}$$
 
 ## 2. Local Density
 
 For each modulus $q$, the density of $\mathcal{F}$-values in residue class $a$ is:
-$$\rho_{\mathcal{F}}(a, q) = \frac{1}{q^2} \#\{(\alpha, \beta) \in (\mathbb{Z}/q\mathbb{Z})^2 : \alpha^2 + \beta^4 \equiv a \pmod{q}\}$$
+$$\rho_{\mathcal{F}}(a, q) = \frac{1}{q^2} |\{(\alpha, \beta) \in (\mathbb{Z}/q\mathbb{Z})^2 : \alpha^2 + \beta^4 \equiv a \pmod{q}\}$$
 
 The expected count is:
 $$E_{\mathcal{F}}(x; q, a) = \pi_{\mathcal{F}}(x) \cdot \frac{\rho_{\mathcal{F}}(a, q)}{\sum_{\substack{c \pmod{q} \\ (c,q)=1}} \rho_{\mathcal{F}}(c, q)}$$

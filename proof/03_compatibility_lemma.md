@@ -67,12 +67,12 @@ This is because $q_1 | q_1$ and $q_2 | q_2$ are coprime, so the residue of $a^2 
 
 ### Step 3: Factorization
 
-$$N(q_1, q_2; c) = \underbrace{\#\{(a_1, b_1) \pmod{q_1} : d_1 | a_1, d_2 | b_1\}}_{= N_1(q_1)} \times \underbrace{\#\{(a_2, b_2) \pmod{q_2} : a_2^2 + b_2^4 \equiv c\}}_{= N_2(q_2; c)}$$
+$$N(q_1, q_2; c) = \underbrace{|\{(a_1, b_1) \pmod{q_1} : d_1 | a_1, d_2 | b_1\}}_{= N_1(q_1)} \times \underbrace{|\{(a_2, b_2) \pmod{q_2} : a_2^2 + b_2^4 \equiv c\}}_{= N_2(q_2; c)}$$
 
 where:
 - $N_1(q_1) = (q_1/d_1) \cdot (q_1/d_2)$: the number of $(a_1, b_1)$ pairs with $d_1 | a_1$ and $d_2 | b_1$ is the product of the number of multiples of $d_1$ mod $q_1$ and multiples of $d_2$ mod $q_1$.
 
-- $N_2(q_2; c) = \#\{(a_2, b_2) \pmod{q_2} : a_2^2 + b_2^4 \equiv c\} = q_2^2 \cdot \rho_{\mathcal{F}}(c, q_2)$
+- $N_2(q_2; c) = |\{(a_2, b_2) \pmod{q_2} : a_2^2 + b_2^4 \equiv c\} = q_2^2 \cdot \rho_{\mathcal{F}}(c, q_2)$
 
 ### Step 4: Exponential sum bound
 
