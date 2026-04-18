@@ -1,15 +1,10 @@
 # Result B: Twin Primes on the Friedlander-Iwaniec Curve
 
-## STATUS: FLAWED (see 07_adversarial_review.md)
+## Status: not established (see 07_adversarial_review.md)
 
-The two-layer architecture described below has a fatal gap: BV > 1/2
-at smooth moduli (Polymath 8a) gives bounded gaps via Maynard-Tao
-but NOT the asymptotic sieve needed for twins specifically. The
-asymptotic sieve requires BV at ALL moduli (Elliott-Halberstam),
-which is conjectured but unproven.
+The two-layer construction below does not close. BV at level $> 1/2$ at smooth moduli (Polymath 8a) gives bounded gaps via Maynard-Tao but not the asymptotic sieve needed for a specific gap. The asymptotic sieve requires BV at all moduli (Elliott-Halberstam), which is conjectured but unproven.
 
-The argument below is preserved for reference as it correctly
-identifies WHAT WOULD BE NEEDED, even though it doesn't achieve it.
+The argument is preserved here because it identifies the requirements an approach of this shape would have to meet.
 
 ## Theorem (CONDITIONAL -- requires Elliott-Halberstam for F-I primes)
 
@@ -23,15 +18,15 @@ Then there are infinitely many primes $p = a^2 + b^4$ such that $p + 2$ is also 
 
 ## Status of Hypothesis (H)
 
-Hypothesis (H) is the direct analogue, for the F-I sequence, of Zhang's main theorem [Zhang 2014, Theorem 2]. Zhang proved (H) for ALL primes. The adaptation to F-I primes requires:
+Hypothesis (H) is the F-I analogue of Zhang's main theorem [Zhang 2014, Theorem 2]. Zhang proved (H) for generic primes. Adapting to F-I primes requires:
 
-1. **Kloosterman bounds for the F-I curve**: Numerically verified ($C_{\mathcal{F}} \leq 1.84$, Task 11)
-2. **CRT factorization for smooth moduli**: Standard (algebraic)
-3. **Well-factorable weight compatibility**: Argued in Compatibility Lemma (`03_compatibility_lemma.md`), but see corrections in that file
-4. **Parameter compatibility (sieve levels)**: Not checked
-5. **NOTE**: Even if all above hold, the approach has a FATAL FLAW (see header). Smooth-moduli BV gives bounded gaps, not twins. These items are moot for the twin prime application.
+1. Kloosterman bounds for the F-I curve. Verified numerically: $C_{\mathcal{F}} \leq 1.84$ (Task 11).
+2. CRT factorisation for smooth moduli. Standard.
+3. Well-factorable weight compatibility. Argued in the compatibility lemma (`03_compatibility_lemma.md`), with corrections noted there.
+4. Parameter compatibility between sieve levels. Not checked.
+5. Even if items 1-4 hold, the two-layer architecture does not give twins (see the status header). Smooth-moduli BV gives bounded gaps, not a fixed gap of 2. Items 1-4 are listed for completeness; they do not close Result B.
 
-Items 1-3 are established. Item 4 is a technical verification that the F-I sieve's internal parameters (the bilinear ranges, the sieve level) are compatible with Zhang's parameter choices (the smoothness bound $y$, the well-factorable decomposition level). This is the ONLY remaining gap, and it is a parameter-matching exercise, not a conceptual obstacle.
+Items 1-3 are in hand. Item 4 is a technical check that the F-I sieve's bilinear ranges and sieve level are compatible with Zhang's smoothness bound $y$ and well-factorable decomposition level. This is a parameter-matching exercise, not a conceptual obstacle, but it is the remaining technical gap at this level.
 
 ## Proof (conditional on (H))
 
@@ -72,7 +67,7 @@ where $2C_2 = \mathfrak{S}(2) = 1.3203$ is the twin prime singular series.
 
 **Numerical verification**: At $N = 10^{10}$, the predicted count $2C_2 \cdot C_{\text{FI}} \cdot N^{3/4} / (\log N)^2 \approx 197{,}000$, matching our observed 197,891 F-I twins (ratio 0.9987).
 
-### Step 5: Error from Type II (the critical bound)
+### Step 5: Error from Type II
 
 $$S^{\sharp}(N) = \sum_{n \in \mathcal{F}} \Lambda(n) \cdot \Lambda^{\sharp}(n+2)$$
 
@@ -94,47 +89,41 @@ Therefore infinitely many $n \in \mathcal{F}$ have $\Lambda(n) \Lambda(n+2) > 0$
 
 ---
 
-## Summary of Dependencies
+## Dependencies
 
 ```
-[FI98] F-I asymptotic sieve              -- Published (1998)
+[FI98] F-I asymptotic sieve              Published (1998)
   |
   v
-BV at theta = 1/2 for F-I primes         -- Follows from [FI98] (not separately published)
+BV at theta = 1/2 for F-I primes         Follows from [FI98] (not separately published)
   |
-  |--- Maynard-Tao weights -----> Result A: bounded gaps (likely, see 02_...)
-  |
-  v
-Compatibility Lemma (CRT decoupling)      -- Argued (this work, 03_..., with corrections)
+  |--- Maynard-Tao weights -----> Result A: bounded gaps near F-I values (see 02_...)
   |
   v
-[Zhang14] / [Polymath8a]                  -- Published for generic primes (2014)
-                                             NOT SUFFICIENT for twins (see FLAWED header)
+Compatibility Lemma (CRT decoupling)      This work, proof/03_, with corrections
   |
   v
-Hypothesis (H): BV at theta > 1/2        -- NEEDS ADAPTATION to F-I
-for F-I primes at smooth moduli              (parameter verification)
+[Zhang14] / [Polymath8a]                  Published for generic primes (2014).
+                                          Insufficient for twins; see status header.
   |
   v
-Result B: infinitely many F-I twins       -- CONDITIONAL on (H)
+Hypothesis (H): BV at theta > 1/2        Requires adaptation to F-I (parameter check)
+for F-I primes at smooth moduli
   |
   v
-Twin Prime Conjecture                     -- COROLLARY
+Result B: infinitely many F-I twins       Conditional on (H); see status header
+  |
+  v
+Twin Prime Conjecture                     Corollary under the conditional theorem
 ```
 
-## The Remaining Gap (honestly)
+## The remaining parameter-matching gap
 
-The single remaining item is verifying that Zhang's parameter choices (the smoothness bound $\delta$, the well-factorable decomposition level, the Type I/II/III ranges) are compatible with the F-I sieve's internal parameters.
+Assuming one is willing to work modulo the status-header caveat, the remaining technical item is checking that Zhang's parameters $(\delta, \varpi, \sigma)$ and the F-I sieve parameters $(X, Y, D, R)$ admit a joint feasible choice.
 
-This is a **matching problem**, not a new idea:
-- Zhang's proof has parameters $(\delta, \varpi, \sigma)$ satisfying certain inequalities
-- The F-I sieve has parameters $(X, Y, D, R)$ satisfying other inequalities
-- We need a joint choice satisfying BOTH sets of inequalities simultaneously
+- Zhang's parameters are chosen to optimise $\varepsilon$ subject to his inequalities.
+- The F-I parameters are fixed by $N$ and by [FI98].
 
-The F-I parameters are determined by $N$ and fixed by [FI98]. Zhang's parameters are chosen to optimize $\varepsilon$ subject to his inequalities. The question: does the feasible region of Zhang's parameters intersect the feasible region imposed by the F-I sieve?
+The question is whether the feasible regions intersect. Since the F-I sieve constraints apply to Layer 1 (handling $\Lambda(n)$) and Zhang's constraints apply to Layer 2 (handling $\Lambda(n+2)$), and the compatibility lemma decouples the two layers, no conflict is expected. A concrete risk: the F-I moduli overlap with Zhang's smooth moduli in a way that violates coprimality. This can be avoided by partitioning: F-I uses primes up to $y' = N^{\delta'}$, Zhang uses primes in $(y', y]$.
 
-**Why we expect yes**: The F-I sieve's constraints are on the FIRST layer (handling $\Lambda(n)$), while Zhang's constraints are on the SECOND layer (handling $\Lambda(n+2)$). By the Compatibility Lemma, these layers decouple. The parameter constraints from each layer apply to DIFFERENT variables and should not conflict.
-
-**What could cause a problem**: If the F-I sieve requires moduli in a range that overlaps with Zhang's smooth moduli range, and the overlap creates a dependency that violates the coprimality assumption in the Compatibility Lemma. This can be avoided by partitioning the prime factors: let F-I use primes up to $y' = N^{\delta'}$ and Zhang use primes in $(y', y]$, ensuring coprimality.
-
-**Estimated effort to verify**: A careful reading of [FI98] Sections 7-14 and [Polymath8a] Section 4, extracting the parameter constraints, and checking for joint feasibility. This is ~10 pages of inequalities. The expected outcome is positive (feasible), based on the structural independence established by the Compatibility Lemma.
+Estimated effort: ~10 pages of inequality bookkeeping from [FI98] Sections 7-14 and [Polymath 8a] Section 4. Expected outcome: feasible.

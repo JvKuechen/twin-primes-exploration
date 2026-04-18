@@ -43,7 +43,7 @@ The sieve uses:
 - Sieve level: R ~ x^{3/8} (for the asymptotic sieve)
 - The sieve divisors d satisfy d | (a^2 + b^4), with d <= R
 
-**Key point**: The F-I sieve's divisors are divisors of n = a^2 + b^4, not of a or b separately. The bilinear structure comes from the (a, b) parametrization, not from a d1|a, d2|b decomposition.
+Note: the F-I sieve's divisors are divisors of $n = a^2 + b^4$, not of $a$ or $b$ separately. The bilinear structure comes from the $(a, b)$ parametrisation, not from a $d_1 \mid a, d_2 \mid b$ decomposition.
 
 ## The Matching
 
@@ -61,17 +61,15 @@ Layer 2 (Polymath):   Lambda(n+2)  detected via Heath-Brown identity + BV
 
 ### Coprimality
 
-**CORRECTED after adversarial review (proof/07, Attack 1):**
+Corrected after adversarial review (proof/07, Attack 1). Two coprimality claims must be distinguished:
 
-Two separate coprimality claims must be distinguished:
+(a) Divisors of $n$ vs. divisors of $n+2$. If $d \mid n$ and $q \mid (n+2)$, any common factor divides $n+2 - n = 2$. For odd $d, q$ this gives $(d, q) = 1$ automatically.
 
-**(a) Divisors of n vs divisors of n+2**: If d | n and q | (n+2), then any common factor g divides n+2 - n = 2. For odd d, q (as in prime candidates): (d, q) = 1. This IS automatic.
+(b) F-I sieve divisors vs. Polymath moduli. The F-I sieve uses divisors of $a$ and $b$ ($d_1 \mid a, d_2 \mid b$), not of $n = a^2+b^4$. Polymath moduli $q$ divide $n+2$. There is no automatic coprimality between $d_1 d_2$ and $q$ from the shift.
 
-**(b) F-I sieve divisors vs Polymath moduli**: The F-I sieve uses divisors of a and b (the parametrization variables d1 | a, d2 | b), NOT divisors of n = a^2+b^4. These are different objects. The Polymath moduli q divide n+2. There is NO automatic coprimality between d1*d2 and q from the shift by 2.
+For (b), a prime-splitting argument is required: partition small primes between the F-I sieve (bilinear decomposition) and the Polymath sieve (smooth moduli). Standard technique; negligible efficiency loss; must be done deliberately.
 
-For (b), a PRIME SPLITTING argument is needed: partition small primes between the F-I sieve (which uses them for bilinear decomposition) and the Polymath sieve (which uses them for smooth moduli). This is a standard technique that loses negligible efficiency but must be done deliberately.
-
-The original version of this document overclaimed (a) as covering (b). Corrected here.
+The earlier version of this document conflated (a) with (b).
 
 ### Parameter constraints
 
@@ -103,40 +101,34 @@ Using Theorem 2.4(i) (with Deligne):
 
 Setting delta -> 0: varpi < 7/600, theta < 1/2 + 7/300 ~ 0.5233
 
-**For the F-I curve specifically**: The Kloosterman constant C_F = 1.84 < 2.0 enters the Type I and Type II estimates. The Polymath 8a estimates use the Weil bound |K| <= 2*sqrt(p) at each prime. With the F-I improvement |K_F| <= 1.84*sqrt(p), the constraints relax:
+F-I-specific improvement. The Kloosterman constant $C_{\mathcal{F}} = 1.84 < 2$ enters the Type I and Type II estimates. Polymath 8a uses the Weil bound $|K| \leq 2\sqrt{p}$ at each prime. Substituting $|K_{\mathcal{F}}| \leq 1.84\sqrt{p}$ improves variance constants by $(2/1.84)^2 = 1.182$.
 
-The factor 2 in the Weil bound appears in the exponential sum estimates (Section 4-5 of Polymath 8a). Replacing 2 with 1.84 improves the constants in the Type I and Type II estimates by a factor of (2/1.84)^2 = 1.182 in the variance.
+This replaces coefficients in the linear inequalities:
 
-This improvement doesn't change the FORM of the constraints (they're still linear inequalities in varpi, delta, sigma) but it changes the COEFFICIENTS. The F-I-adapted constraints are approximately:
+    Type_I^(2):  47*varpi + 14*delta + 4*sigma < 1   (was 56+16+4)
+    Type_II^(1): 57*varpi + 12*delta < 1             (was 68+14)
 
-    Type_I^(2):  47*varpi + 14*delta + 4*sigma < 1    (was 56+16+4)
-    Type_II^(1): 57*varpi + 12*delta < 1              (was 68+14)
+giving (roughly)
 
-The improvement is roughly 15-20% in each coefficient, giving:
+    MPZ_FI^(2):  142*varpi + 40*delta < 1            (was 168+48)
 
-    MPZ_FI^(2): 142*varpi + 40*delta < 1   (was 168+48)
-
-With delta -> 0: varpi < 1/142, theta < 1/2 + 2/142 = 1/2 + 1/71 ~ 0.5141
-
-**This is a concrete improvement over the generic Polymath 8a result.**
+With $\delta \to 0$: $\varpi < 1/142$, $\theta < 1/2 + 1/71 \approx 0.5141$.
 
 ## Result
 
-### Using Polymath 8a directly (no F-I improvement):
+Direct Polymath 8a (no F-I improvement):
 
     theta = 1/2 + 7/300 ~ 0.5233    (with Deligne)
     theta = 1/2 + 1/84  ~ 0.5119    (Weil only)
 
-Both are > 1/2. The proof of Result B goes through.
+Both exceed $1/2$.
 
-### Using F-I Kloosterman improvement:
+F-I Kloosterman improvement:
 
     theta_FI ~ 1/2 + 1/71 ~ 0.5141  (Weil only, with C_F = 1.84)
 
-Still > 1/2, and better than the generic Weil-only bound.
-
 ### Conclusion
 
-**The parameter matching succeeds.** The constraints from the F-I sieve (Layer 1) and from Polymath 8a (Layer 2) act on different variables (d vs q), targeting different numbers (n vs n+2). The coprimality (d,q) = 1 holds automatically from n+2-n=2. The Polymath 8a level of distribution theta > 1/2 applies unchanged to the twin condition on F-I primes.
+The parameter regions intersect. Constraints from Layer 1 (F-I) and Layer 2 (Polymath 8a) act on different variables and different numbers. Coprimality $(d, q) = 1$ between divisors of $n$ and divisors of $n+2$ is automatic; coprimality between F-I sieve parameters on $(a, b)$ and Polymath moduli on $n+2$ requires prime splitting (see above). Modulo that, the Polymath 8a level of distribution $\theta > 1/2$ transfers to the twin condition on F-I primes.
 
-**Remaining technical work** (~10 pages): Verify that the Siegel-Walfisz property (Definition 2.5 in Polymath 8a) holds for the coefficient sequence alpha(n) = Lambda(n) * 1_{n in F}. This follows from the F-I asymptotic formula (their Theorem 1) combined with standard results on primes in arithmetic progressions restricted to polynomial values.
+Remaining technical work (~10 pages): verify that the Siegel-Walfisz property (Definition 2.5 in Polymath 8a) holds for $\alpha(n) = \Lambda(n) \mathbf{1}_{n \in \mathcal{F}}$. This follows from [FI98] Theorem 1 combined with standard results on primes in arithmetic progressions restricted to polynomial values.

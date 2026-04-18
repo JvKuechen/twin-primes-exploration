@@ -2,13 +2,13 @@
 
 ## Overview
 
-We present two results of increasing strength, both for primes of the form $p = a^2 + b^4$.
+Two results of increasing strength, both for primes of the form $p = a^2 + b^4$.
 
-**Result A** (moderate difficulty): There exist infinitely many pairs of F-I primes with gap $\leq H$ for some explicit $H$. Uses Maynard-Tao at standard BV level.
+Result A (moderate): there exist infinitely many pairs of F-I primes with gap $\leq H$ for some explicit $H$. Uses Maynard-Tao at standard BV level.
 
-**Result B** (hard): There exist infinitely many F-I primes $p$ with $p+2$ also prime. Uses F-I sieve + Zhang at level $\theta > 1/2$. Implies the twin prime conjecture.
+Result B (hard): there exist infinitely many F-I primes $p$ with $p+2$ also prime. Requires the F-I sieve combined with Zhang at level $\theta > 1/2$ (and more -- see `07_adversarial_review.md` for why smooth-moduli BV alone is insufficient). Would imply the twin prime conjecture.
 
-Both incorporate the Polymath 8 optimizations.
+Both incorporate the Polymath 8 optimisations.
 
 ---
 
@@ -51,7 +51,7 @@ where the sup is over smooth $F$ supported on $\{t_1 + \cdots + t_k \leq 1, t_i 
 If $M_k > 4/\theta$, then infinitely many $n \in \mathcal{F}$ have at least 2 of $n + h_1, \ldots, n + h_k$ prime.
 
 **Key values** (from [Maynard 2015]):
-- $M_2 \approx 4.98$ (need $> 8$ for $\theta = 1/2$: FAILS for $k=2$)
+- $M_2 \approx 4.98$ (threshold $> 8$ for $\theta = 1/2$; condition not met for $k=2$)
 - $M_3 \approx 8.07$ (need $> 8$: BARELY WORKS for $k=3$)
 - $M_5 \approx 14.0$
 - $M_{50} \approx 50 \log 50 \approx 196$
@@ -83,9 +83,9 @@ With larger $k$ and optimized admissible tuples (Polymath 8b):
 
 ### What Result A gives
 
-**Theorem A (explicit)**: There exist infinitely many pairs of primes $p, p' \in \mathcal{F}$ with $|p - p'| \leq 6$.
+Theorem A (explicit): there exist infinitely many pairs of primes in $\mathcal{F}$ at distance at most $6$.
 
-This does NOT prove twin primes (gap = 2), but it proves bounded gaps in the F-I subfamily, which is a new result.
+This does not prove twin primes (gap $= 2$); it gives bounded gaps in the F-I subfamily. See `proof/02_result_a_bounded_gaps.md` and the adversarial review for the corrected statement: at least one of gaps $\{2, 4, 6\}$ occurs infinitely often near F-I values, with no guarantee on which.
 
 ---
 
@@ -130,7 +130,7 @@ This follows from Step B1 (the F-I sieve at moduli $d \leq D = N^{3/8}$), which 
 
 **Numerical verification**: Our Task 3 verified $\mathfrak{S}(2)$ matches the observed twin rate to 0.2%.
 
-#### Step B4: Type II estimate (bilinear component) -- THE CRITICAL STEP
+#### Step B4: Type II estimate (bilinear component)
 
 **Claim**: For smooth moduli $q \leq Q = N^{1/2 + \varepsilon}$,
 $$\sum_{\substack{n \in \mathcal{F}}} \Lambda(n) \cdot \Lambda_{\text{bil}}(n+2) \ll N^{3/4} / (\log N)^A$$
@@ -150,19 +150,21 @@ The well-factorable construction requires:
 $$\#\{(a,b) \pmod{q} : a^2 + b^4 \equiv c \pmod{d}, \, a \equiv 0 \pmod{d_1}, \, b \equiv 0 \pmod{d_2}\}$$
 factors via CRT into a product of local counts, each bounded by the Weil bound.
 
-**Status of the lemma**: NEW but straightforward.
+Lemma status: new formulation, standard tools.
 
-The conditions on $(a, b)$ from the F-I sieve (divisibility of $a$ and $b$) and the condition on $a^2 + b^4$ from the twin condition (value modulo $d$) are *different types of congruences*:
-- F-I conditions: linear in $a, b$ (congruences modulo $d_1, d_2$)
-- Twin condition: polynomial in $a, b$ (the value $a^2 + b^4 \pmod{d}$)
+The conditions on $(a, b)$ from the F-I sieve (divisibility of $a$ and $b$) and the value condition on $a^2 + b^4$ modulo $d$ from the twin sieve are different types of congruences:
 
-By CRT, for coprime moduli, these combine independently. The joint count equals the product of:
-- The number of valid $(a, b)$ classes for the F-I sieve: $\varphi(d_1) \cdot \varphi(d_2)$ (or adjusted)
-- The number of valid values $a^2 + b^4 \pmod{d}$: the local density $\rho(c, d)$
+- F-I conditions: linear in $a, b$ (congruences modulo $d_1, d_2$).
+- Twin condition: polynomial in $a, b$ (the value $a^2 + b^4 \pmod d$).
 
-The cross-term (interaction between the two types) is bounded by the Weil bound for the curve $a^2 + b^4 \equiv c$ on the sublattice defined by $d_1 | a, d_2 | b$. This is a curve on a torus, and the Weil bound applies (Deligne's theorem for algebraic varieties over finite fields).
+For coprime moduli, these combine independently by CRT. The joint count equals the product of:
 
-**Classification**: The compatibility lemma is a new observation but follows from standard algebraic geometry (Weil bound for curves on tori). ~10 pages to write carefully.
+- the number of valid $(a, b)$ classes for the F-I sieve: $\varphi(d_1) \varphi(d_2)$ (or adjusted),
+- the number of valid values of $a^2 + b^4 \pmod d$: the local density $\rho(c, d)$.
+
+The cross-term is bounded by the Weil bound for the curve $a^2 + b^4 \equiv c$ on the sublattice defined by $d_1 \mid a$, $d_2 \mid b$ -- a curve on a torus, where Deligne's theorem applies.
+
+Classification: new statement, standard algebraic-geometry inputs (Weil bound for curves on tori); ~10 pages to write out.
 
 #### Step B5: Zhang's epsilon from Kloosterman refinement
 
@@ -199,46 +201,39 @@ For $N$ sufficiently large, $S(N) > 0$, proving infinitely many F-I twins.
 | B5 | Epsilon computation | Adaptation of Polymath 8a | 10 pages |
 | B6 | Assembly | Standard | 5 pages |
 
-**Total for Result A**: ~30 pages (Steps A1-A3)
-**Total for Result B**: ~55-65 pages (Steps B1-B6), of which B4 is the core contribution
+Total for Result A: ~30 pages (Steps A1-A3).
+Total for Result B: ~55-65 pages (Steps B1-B6), of which B4 is the load-bearing new statement.
 
 ---
 
-## The Core Novelty: Step B4
+## The central claim: Step B4
 
-The compatibility lemma in Step B4 is the genuine new content. It asserts that:
+The compatibility lemma in Step B4 states that the F-I bilinear sieve structure and the Zhang well-factorable weight construction compose without interference, because they operate on congruences of different types (linear vs. polynomial) which decouple via CRT.
 
-> The F-I bilinear sieve structure and the Zhang well-factorable weight construction compose without interference, because they operate on different types of congruence conditions (linear vs. polynomial) that decouple via CRT.
+This is the decoupling claim: breaking parity for $p$ (via F-I) and controlling the error for $p+2$ (via Zhang) are independent operations in the CRT sense and can be performed simultaneously.
 
-This decoupling is the key mathematical insight. It says that breaking parity for $p$ (via F-I) and controlling the error for $p+2$ (via Zhang) are *independent operations* that can be performed simultaneously.
+Ingredients:
 
-The proof of the compatibility lemma uses:
-1. The Chinese Remainder Theorem (for coprime moduli)
-2. The Weil bound for curves over finite fields (for the cross-term)
-3. The multiplicativity of the local density (which we verified: $r = 0.996$)
+1. Chinese Remainder Theorem for coprime moduli.
+2. Weil bound for curves over finite fields (for the cross-term).
+3. Multiplicativity of the local density (confirmed numerically: $r = 0.996$).
 
-Each of these is well-established. The novelty is observing that they combine to give the compatibility claim.
+Each ingredient is standard. The observation here is that they compose into the compatibility claim.
 
 ---
 
 ## Gaps and Caveats
 
-1. **The implied constants**: The proof works for $N > N_0$ where $N_0$ is enormous ($\sim 10^{6500}$ with conservative epsilon). This is standard for sieve results but means the theorem cannot be verified computationally.
-
-2. **The exact value of epsilon**: Our estimate ($\geq 1/494$) is based on the measured Kloosterman constant. A rigorous proof would need to derive this bound theoretically, not just measure it. However, the Weil bound ($C \leq 2$) is proven, so $C_{\mathcal{F}} \leq 2$ is rigorous. The improvement from $2$ to $1.84$ is a bonus, not a requirement.
-
-3. **Result A vs Result B**: Result A (bounded gaps, not necessarily twins) requires only standard BV and is much easier. It could serve as a "warm-up paper" that establishes the framework before attempting Result B.
-
-4. **The F-I sieve specifics**: We rely on [Friedlander-Iwaniec 1998] as a black box for Layer 1. The inner workings of their sieve (the asymptotic sieve for norms) are highly technical. A complete proof of Result B would need to verify that the F-I sieve output is compatible with the Vaughan/Zhang input in Step B4. This is the most delicate part.
+1. Implied constants: the proof works for $N > N_0$ with $N_0 \sim 10^{6500}$ at conservative $\varepsilon$. Standard for sieve results; places the statement outside computational verification.
+2. Value of $\varepsilon$: the estimate $\varepsilon \geq 1/494$ here uses the measured Kloosterman constant $C_{\mathcal{F}} = 1.84$. The Weil bound ($C \leq 2$) is proven, so $C_{\mathcal{F}} \leq 2$ is rigorous; the specific value $1.84$ would need a theoretical derivation.
+3. Result A vs. Result B: Result A (bounded gaps, not twins) requires only standard BV. It is a plausible first paper in isolation from Result B.
+4. F-I sieve internals: this document treats [Friedlander-Iwaniec 1998] as a black box for Layer 1. A full proof of Result B would need to verify that the F-I sieve output is compatible with the Vaughan/Zhang input at Step B4. This is the delicate piece.
 
 ---
 
-## Recommended Research Plan
+## Research plan
 
-1. **Phase 1** (3-6 months): Prove Result A. Establish BV for F-I primes (Step A1) and apply Maynard-Tao (Step A2). Publishable as "Bounded gaps between primes of the form $a^2 + b^4$."
-
-2. **Phase 2** (6-12 months): Prove the compatibility lemma (Step B4). This is the core new mathematics. Write as "Well-factorable weights on algebraic curves" or similar.
-
-3. **Phase 3** (3-6 months): Assemble Result B. Combine Phase 2 with the Polymath 8 framework (Step B5) and the F-I sieve (Steps B1, B3). Write as "Twin primes of the form $a^2 + b^4$."
-
-4. **Optional Phase 4**: Optimize the gap bound in Result A using F-I-specific admissible tuples and the Kloosterman advantage. Could potentially beat 246 for the F-I subfamily.
+1. Phase 1 (3-6 months): Result A. Establish BV for F-I primes (Step A1) and apply Maynard-Tao (Step A2). Plausible paper: "Bounded gaps between primes of the form $a^2 + b^4$."
+2. Phase 2 (6-12 months): the compatibility lemma (Step B4). Plausible paper: "Well-factorable weights on algebraic curves."
+3. Phase 3 (3-6 months): assemble Result B, subject to the status caveat. Combine Phase 2 with Polymath 8 (Step B5) and F-I (Steps B1, B3).
+4. Optional: optimise the gap bound in Result A using F-I-specific admissible tuples and the Kloosterman advantage. Prospects for a gap better than 246 in the F-I subfamily are plausible but unquantified.

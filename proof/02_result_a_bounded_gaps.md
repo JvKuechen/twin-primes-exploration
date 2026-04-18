@@ -4,7 +4,7 @@
 
 There exist infinitely many integers $n = a^2 + b^4$ such that at least two of $\{n, n+2, n+6\}$ are prime. In particular, infinitely many prime pairs with gap $\leq 6$ occur within distance 6 of an F-I value.
 
-**NOTE**: This does NOT guarantee that $n$ itself is prime, nor that both primes in the pair are F-I values. The Maynard-Tao method guarantees at least 2 of 3 tuple elements are prime but doesn't specify which 2. See `07_adversarial_review.md`, Attack 6.
+This does not assert that $n$ itself is prime, nor that both primes in the detected pair are F-I values. Maynard-Tao guarantees at least two of the three tuple elements are prime without specifying which two. See `07_adversarial_review.md`, Attack 6.
 
 ## Proof
 
@@ -50,19 +50,18 @@ More precisely: among the 3 possible pairs in $\{n, n+2, n+6\}$, the gaps are 2,
 
 ## Remarks
 
-1. **This does not specify WHICH gap.** The argument proves at least one of gaps 2, 4, or 6 occurs infinitely often, but doesn't say which. It could be any of them.
+1. The argument does not identify which gap among $\{2, 4, 6\}$ occurs infinitely often; at least one does.
 
-2. **Improvement**: Using $k = 5$ with the tuple $\{0, 2, 6, 8, 12\}$ (admissible) and $M_5 \approx 14 > 8$, we get bounded gaps $\leq 12$ with more room to spare. Larger $k$ gives larger gaps but more certainty.
+2. Using $k = 5$ with the admissible tuple $\{0, 2, 6, 8, 12\}$ and $M_5 \approx 14 > 8$ gives bounded gaps $\leq 12$ with additional slack.
 
-3. **F-I specific optimization**: The singular series $\mathfrak{S}(6) = 2\mathfrak{S}(2)$ means gap-6 pairs are twice as dense as gap-2 pairs. The Maynard-Tao weight optimization can be tuned to favor the denser gap, potentially improving the constant.
+3. The singular series ratio $\mathfrak{S}(6)/\mathfrak{S}(2) = 2$ means gap-6 pairs are twice as dense as gap-2 pairs; the Maynard-Tao weight can be tuned accordingly.
 
-4. **Relation to the record**: For ALL primes, Polymath 8b achieved gap $\leq 246$ using $k = 105$. Our Result A achieves gap $\leq 6$ (much better!) but only for F-I primes. The F-I restriction makes the problem EASIER because the sequence is sparser and more structured.
+4. Polymath 8b gave gap $\leq 246$ for unrestricted primes using $k = 105$. Result A gives gap $\leq 6$ but restricted to a neighbourhood of F-I values; the F-I sequence is sparser, so the Maynard-Tao threshold is reached at smaller $k$.
 
-## What is NOT proven
+## What is not proven
 
-This result does NOT prove:
-- Twin primes (gap = 2 specifically)
-- That ALL three gaps {2, 4, 6} occur infinitely often
-- Anything about primes NOT of the form $a^2 + b^4$
+- Twin primes (gap exactly 2).
+- That all three gaps $\{2, 4, 6\}$ occur infinitely often.
+- Any statement about primes outside the F-I family.
 
-For twin primes specifically, see Result B (which requires the additional Compatibility Lemma).
+For twin primes, see Result B, which requires the compatibility lemma.

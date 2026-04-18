@@ -48,7 +48,7 @@ By the Siegel-Walfisz theorem for primes represented by quadratic polynomials (s
 
 for q <= (log A)^B (any fixed B), where A ~ sqrt(x - b^4).
 
-**Key point**: This is the CLASSICAL Siegel-Walfisz theorem, not the BV extension. It applies for all fixed q, not just q up to x^{1/2}. The classical theorem handles arbitrary fixed moduli q with an error that decays exponentially in sqrt(log x).
+This is the classical Siegel-Walfisz theorem, not the BV extension. It applies for fixed $q$ with an error decaying exponentially in $\sqrt{\log x}$; it is not a statement about $q$ growing with $x$.
 
 ### Step 3: Sum over b
 
@@ -92,13 +92,13 @@ where N ~ x^{3/4}. Since:
 
 for ANY fixed A (exponential beats polynomial), the E_SW term is fine.
 
-For the E_local term: x^{3/4} * q^{-1/2} * (log x)^{O(1)}. For fixed q, this is x^{3/4} * (log x)^{O(1)}, which needs to be << x^{3/4} * (log x)^{-A}. This FAILS for large O(1) exponent.
+For the $E_{\text{local}}$ term: $x^{3/4} q^{-1/2} (\log x)^{O(1)}$. At fixed $q$ this is $x^{3/4} (\log x)^{O(1)}$, which exceeds $x^{3/4} (\log x)^{-A}$. This would fail, but it is not the right comparison.
 
-**Resolution**: The local density error is not an error in the Siegel-Walfisz sense -- it's an error in the MAIN TERM approximation. The correct main term already includes the local density:
+Resolution: the local density "error" is part of the main-term approximation, not a Siegel-Walfisz error. The correct main term already includes the local density:
 
     E_F(x; q, a_0) = (rho_F(a_0, q) / Phi_F(q)) * pi_F(x)
 
-The discrepancy Delta measures deviation from THIS expected value (not from 1/phi(q) * pi_F(x)). The local density factor is part of the expected value, not the error.
+$\Delta$ measures deviation from this expected value, not from $\pi_F(x)/\phi(q)$. The local density factor belongs in the main term.
 
 So the actual error is just E_SW:
 
@@ -128,14 +128,14 @@ for any fixed A >= 1. QED.
 
 The Siegel-Walfisz property for the F-I coefficient sequence follows from:
 
-1. **Bilinear decomposition**: sum over b, inner sum over a
-2. **Classical Siegel-Walfisz for quadratic primes**: for fixed b, the inner sum counts primes of the form a^2 + constant in arithmetic progressions
-3. **Summation over b**: the x^{1/4} outer sum doesn't degrade the exponential error
-4. **Coprimality**: handled by inclusion-exclusion over prime factors of r
+1. bilinear decomposition (outer sum over $b$, inner sum over $a$);
+2. classical Siegel-Walfisz for primes of the form $a^2 + \text{const}$ in arithmetic progressions (at fixed $b$);
+3. summation over $b \leq x^{1/4}$ (the outer sum does not degrade the exponential error);
+4. inclusion-exclusion over prime factors of $r$ for the coprimality factor.
 
-Each step uses only classical results (Siegel-Walfisz theorem, Weil bound for quadratic residues, inclusion-exclusion). No new mathematics required.
+Each step uses standard ingredients (Siegel-Walfisz, Weil bound for quadratic residues, inclusion-exclusion).
 
-**Status**: Numerically verified (exponential decay observed with c=1.7-3.7). The theoretical argument above is informal -- a rigorous proof would require working through the details of the F-I bilinear decomposition at each step. The argument follows standard techniques but has not been peer-reviewed.
+Status: numerical decay observed with $c \in [1.7, 3.7]$. The argument here is informal; a rigorous version requires tracking the F-I bilinear decomposition at each step. The techniques are standard but the write-up has not been peer-reviewed.
 
 ## References
 

@@ -81,11 +81,11 @@ $$\sum_{q \leq Q} \max_c |E(x, q, c)| \ll (Q + x^{1/4}) \cdot x^{1/2} / \log x$$
 Setting $Q = x^{1/2} (\log x)^{-B}$:
 $$(x^{1/2} (\log x)^{-B} + x^{1/4}) \cdot x^{1/2} / \log x \ll x \cdot (\log x)^{-B-1} + x^{3/4} / \log x$$
 
-The first term dominates and equals $x / (\log x)^{B+1}$. For this to be $\ll x^{3/4} / (\log x)^{A+1}$, we need... wait, this doesn't work directly because $x > x^{3/4}$.
+The first term dominates and equals $x / (\log x)^{B+1}$, which is larger than $x^{3/4} / (\log x)^{A+1}$ by a factor of $x^{1/4}$. The crude large sieve does not suffice.
 
 ### 4.5 The F-I refinement
 
-The crude large sieve bound in 4.4 is not sufficient. The key contribution of [FI98] is that the *bilinear structure* provides additional cancellation. Specifically, the error is not:
+The bound in 4.4 is insufficient. [FI98] supplies additional cancellation from the bilinear structure. The error is not
 
 $$\text{(crude)} \quad E \ll (Q + B) \cdot x^{1/2} / \log x$$
 
@@ -99,22 +99,20 @@ The improvement comes from the F-I "asymptotic sieve" which exploits:
 
 The details are the content of [FI98], Sections 11-14 (about 40 pages of their paper). The output is precisely Theorem 1 above.
 
-### 4.6 What we cite vs. what we prove
+### 4.6 What is cited vs. what is verified
 
-- **Cite [FI98]**: The full BV estimate at level $\theta = 1/2$ for $\mathcal{F}$-primes. This is their main technical achievement. We use it as a black box.
-
-- **Verify numerically**: The local density $\rho_{\mathcal{F}}(a, q)$ for all primes $q \leq 400$ (Task 10). The equidistribution quality $\chi^2/\text{expected} = 1.02$ at $q = 31{,}607$ (Task 9). These confirm the BV estimate is quantitatively accurate at our tested range.
-
-- **New observation**: The BV output from [FI98] is in exactly the form required as input to the Maynard-Tao method (Theorem 1 above). This compatibility is not stated in [FI98] (they were not targeting bounded gaps) but follows immediately from their proof.
+- Cited from [FI98]: the BV estimate at level $\theta = 1/2$ for $\mathcal{F}$-primes, used as a black box.
+- Verified numerically: local densities $\rho_{\mathcal{F}}(a, q)$ for all primes $q \leq 400$ (Task 10); equidistribution quality $\chi^2/\text{expected} = 1.02$ at $q = 31{,}607$ (Task 9). These confirm the BV estimate in the tested range.
+- The BV output from [FI98] is in the form required as input to Maynard-Tao (Theorem 1 above). [FI98] did not target bounded gaps, so this repackaging is not stated there explicitly; it follows from their proof.
 
 ## 5. Status
 
-**Theorem 1 follows from [FI98]** (their published result implies this, though the BV form is not stated explicitly in their paper). Our contribution in this step is:
-1. Identifying that the F-I output feeds directly into Maynard-Tao
-2. Computing the local densities $\rho_{\mathcal{F}}(a, q)$ numerically
-3. Verifying BV quality empirically up to $\theta = 0.45$
+Theorem 1 follows from [FI98], though the BV form is not stated explicitly there. The work at this step is:
+1. Identifying that the F-I output feeds directly into Maynard-Tao.
+2. Computing the local densities $\rho_{\mathcal{F}}(a, q)$ numerically.
+3. Verifying BV quality empirically up to $\theta = 0.45$.
 
-No new mathematics needed for this step. $\square$
+No new analytic machinery is required at this step. $\square$
 
 ## References
 

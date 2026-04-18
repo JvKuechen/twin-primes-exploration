@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We present computational evidence supporting a proof strategy for the twin prime conjecture restricted to primes of the form $a^2 + b^4$. Using exhaustive computation up to $10^{10}$, we verify that the count of such twin primes follows the predicted growth rate $N^{3/4}/(\log N)^2$, that the singular series fully explains all observed congruence-class variation (Pearson $r = 0.996$), and that the relevant Kloosterman sums satisfy the Weil bound after proper normalization. We identify a structural 68/32 asymmetry favoring $p+2$ twins over $p-2$ twins, fully explained by the local density of $a^2 + b^4 \pmod{5}$. The proof reduces to establishing a level of distribution $\theta > 1/2$ for Friedlander-Iwaniec primes in arithmetic progressions -- an adaptation of Zhang's 2013 breakthrough that our numerical evidence suggests is feasible.
+This document records a computational investigation of twin primes restricted to primes of the form $a^2 + b^4$, along with an attempted proof strategy. Exhaustive computation up to $10^{10}$ gives: growth rate $N^{3/4}/(\log N)^2$; singular series accounts for congruence-class variation with Pearson $r = 0.996$; the relevant Kloosterman sums obey the Weil bound after normalisation. There is a 68/32 asymmetry favouring $p+2$ twins over $p-2$ twins, explained by the local density of $a^2 + b^4 \pmod 5$. A conditional route to Result B reduces to level of distribution $\theta > 1/2$ for F-I primes at smooth moduli, an F-I adaptation of Zhang's theorem; however, smooth-moduli BV alone gives bounded gaps rather than twins (see Section 6.1), so this route as stated does not close the twin prime problem.
 
 ---
 
@@ -10,7 +10,7 @@ We present computational evidence supporting a proof strategy for the twin prime
 
 The twin prime conjecture asserts infinitely many primes $p$ with $p+2$ also prime. The strongest result toward this is the Maynard-Tao theorem (2013-14): there exist infinitely many pairs of primes differing by at most 246.
 
-The gap from 246 to 2 is blocked by the **parity barrier** -- sieve methods fundamentally cannot distinguish numbers with an even vs. odd number of prime factors, preventing them from detecting individual primes precisely enough for the twin condition.
+The gap from 246 to 2 is blocked by the parity barrier: sieve methods cannot distinguish numbers with an even vs. odd number of prime factors, so they cannot detect individual primes precisely enough for the twin condition.
 
 Friedlander and Iwaniec (1998) broke the parity barrier for primes of the form $a^2 + b^4$ by exploiting the algebraic structure of this norm form. Their proof used bilinear decomposition in the two free variables $(a, b)$ to achieve cancellation unavailable in one-variable sieves.
 
@@ -49,9 +49,9 @@ For 256 congruence classes modulo 30, we computed both the theoretical singular 
 - **Predicted v+2 fraction**: 0.677 | **Observed**: 0.680
 - **RMS residual**: 5.4% of mean rate
 
-The singular series accounts for essentially all systematic variation across congruence classes. The dominant local factor is $q = 5$: the form $a^2 + b^4$ never represents $3 \pmod{5}$, creating a 2:1 asymmetry favoring $p+2$ twins.
+The singular series accounts for the systematic variation across congruence classes. The dominant local factor is $q = 5$: the form $a^2 + b^4$ never represents $3 \pmod 5$, producing a 2:1 asymmetry favouring $p+2$ twins.
 
-**Best congruence classes** (mod 30) amplify the twin rate by 1.49x over baseline. **Dead zones** with 0% twin rate exist where both $p-2$ and $p+2$ are forced divisible by small primes.
+The locally-enriched congruence classes (mod 30) amplify the twin rate by 1.49x over baseline. Zero-rate classes occur where both $p-2$ and $p+2$ are forced divisible by small primes.
 
 **Scripts**: `scripts/fi_deep_dive.py`, `scripts/fi_singular_series.py`
 
@@ -63,7 +63,7 @@ For twin primes $p \equiv 1 \pmod{4}$, we computed the Gaussian decomposition $p
 
 For twin primes $p \equiv 1 \pmod{8}$ with dual decomposition ($p = a^2 + b^2$ and $p = c^2 + 2d^2$), the two angles are **completely independent** (Pearson $r = -0.001$, 2D chi-squared at $-1.3\sigma$).
 
-**Conclusion**: The twin condition does not create any detectable angular or cross-ring structure.
+The twin condition does not create detectable angular or cross-ring structure.
 
 **Scripts**: `scripts/angular_distribution.py`, `scripts/dual_ring_torus.py`
 
@@ -75,7 +75,7 @@ For all even gaps $n = 2, 4, \ldots, 246$, we computed the ratio actual/predicte
 - **Correlation with Gaussian complexity**: $r = -0.11$ (negligible)
 - **Gap $n=2$ ratio**: 0.9984 (rank 53 of 123 -- dead average)
 
-All gaps are equivalent after singular series normalization. The pair-producing mechanism is identical for all gaps.
+After normalising by the singular series, all gaps are statistically equivalent. The pair-producing mechanism is the same across gaps.
 
 **Script**: `scripts/fingerprint.py`
 
@@ -96,7 +96,7 @@ We computed the Kloosterman-type sums $K_{\text{FI}}(m, n; q) = \sum_{(a,b)} e((
 
 These are **weighted** Kloosterman sums with multiplicity $\sim q$ per value. The correct bound is $|K_{\text{FI}}| = O(q^{3/2})$, which after normalization by the multiplicity gives the standard Weil bound $O(q^{1/2})$.
 
-At $q = 193$: $|K_{\text{FI}}| = 4932$, $q^{3/2} = 2681$, ratio = 1.84. **The Weil bound holds with a small constant.**
+At $q = 193$: $|K_{\text{FI}}| = 4932$, $q^{3/2} = 2681$, ratio $= 1.84$. The Weil bound holds with a small constant.
 
 **Script**: `scripts/type1_and_kloosterman.py`
 
@@ -118,9 +118,9 @@ Mapping twin primes to a circle via the H-L predicted cumulative count:
 
 ### 2.8 Fourier Analysis of (a,b) Lattice
 
-2D Fourier transform of the twin-producing indicator on the $(a, b)$ lattice shows strong modes at periods 13 ($48\times$ enrichment) and 17 ($36\times$). These correspond exactly to the dead-zone structure from the singular series -- specific $(a \bmod 13, b \bmod 13)$ classes where $a^2 + b^4 + 2 \equiv 0 \pmod{13}$.
+The 2D Fourier transform of the twin-producing indicator on the $(a, b)$ lattice shows strong modes at periods 13 ($48\times$ enrichment) and 17 ($36\times$). These correspond to the zero-rate structure from the singular series: specific $(a \bmod 13, b \bmod 13)$ classes where $a^2 + b^4 + 2 \equiv 0 \pmod{13}$.
 
-No Fourier modes exceed the singular series prediction. No novel periodic structure detected.
+No Fourier modes exceed the singular series prediction; no additional periodic structure is detected.
 
 **Script**: `scripts/fourier_ab_lattice.py`
 
@@ -144,7 +144,7 @@ No Fourier modes exceed the singular series prediction. No novel periodic struct
 
 5. **Main term**: Computed from the singular series. Numerically verified to match observed counts within 0.2% (Section 2.4) and 0.13% for the stereographic test (Section 2.7).
 
-### 3.3 The Critical Gap
+### 3.3 The gap that needs to be closed
 
 The Bombieri-Vinogradov theorem gives $\theta = 1/2$ for generic primes. Zhang (2013) achieved $\theta = 1/2 + 1/584$ by restricting to smooth moduli and using refined Kloosterman sum estimates.
 
@@ -158,15 +158,15 @@ The Bombieri-Vinogradov theorem gives $\theta = 1/2$ for generic primes. Zhang (
 
 4. **Empirical support**: Equidistribution quality is excellent ($\chi^2/\text{expected} = 1.02$) at $\theta = 0.45$ (Section 2.5), with no deterioration trend approaching $\theta = 0.5$.
 
-### 3.4 Recommended Approach
+### 3.4 Proposed route
 
 Adapt Zhang's argument in three steps:
 
-**(a)** Establish Bombieri-Vinogradov for F-I primes at smooth moduli with $\theta = 1/2$. This is a standard extension of the F-I sieve to arithmetic progressions. Estimated effort: **5-10 pages**, straightforward.
+(a) Establish Bombieri-Vinogradov for F-I primes at smooth moduli with $\theta = 1/2$. A standard extension of the F-I sieve to arithmetic progressions. Estimated effort: 5-10 pages.
 
-**(b)** Push to $\theta > 1/2$ using the Kloosterman refinement. The key estimate is bounding incomplete Kloosterman sums with the quartic phase $e((a^2 + b^4)/q)$ for smooth $q$. The Weil bound applies at each prime factor (verified numerically). Estimated effort: **20-30 pages**, technically demanding.
+(b) Push to $\theta > 1/2$ using the Kloosterman refinement. The key estimate bounds incomplete Kloosterman sums with the quartic phase $e((a^2 + b^4)/q)$ for smooth $q$. The Weil bound applies at each prime factor (verified numerically). Estimated effort: 20-30 pages.
 
-**(c)** Combine with GPY/Maynard-Tao weights on the F-I lattice. The 2D structure provides two averaging variables, which may give better optimization than the 1D case. Focus on $p+2$ twins (the 68% direction favored by the singular series). Estimated effort: **10-15 pages**, using the sweet-spot congruence classes to inform weight selection.
+(c) Combine with GPY/Maynard-Tao weights on the F-I lattice. The 2D structure provides two averaging variables, which may admit tighter optimisation than the 1D case. The singular series favours $p+2$ twins (the 68% direction); weights can be tuned to the locally-enriched congruence classes. Estimated effort: 10-15 pages.
 
 ---
 
@@ -208,57 +208,61 @@ The F-I Kloosterman constant (1.84 vs Weil bound 2.0) gives a concrete 8% saving
 
 ## 6. Adversarial Review and Subsequent Explorations
 
-### 6.1 Flaws Found (proof/07_adversarial_review.md)
+### 6.1 Flaws found (proof/07_adversarial_review.md)
 
-1. **FATAL (Result B)**: Two-layer architecture cannot give twins. BV > 1/2 at smooth moduli gives bounded gaps (Maynard-Tao) but not the asymptotic sieve needed for specific gap 2. Requires Elliott-Halberstam (unproven).
-2. **MODERATE**: Coprimality overclaim (fixed in proof/03, proof/05). F-I sieve divisors need prime splitting, not just shift argument.
-3. **MODERATE**: Result A statement weakened to "primes near F-I values" (Maynard-Tao doesn't guarantee which tuple elements are prime).
-4. **Prior art**: No published work applies Maynard-Tao to F-I primes. Castillo et al. (2014) handle number fields but only positive-density subsequences.
+1. Blocking flaw for Result B: the two-layer architecture does not give twins. BV $> 1/2$ at smooth moduli gives bounded gaps (Maynard-Tao) but not the asymptotic sieve needed for a specific gap. Requires Elliott-Halberstam, which is unproven.
+2. Moderate: coprimality overclaim (fixed in proof/03, proof/05). F-I sieve divisors require prime splitting, not the shift argument alone.
+3. Moderate: Result A statement weakened to "primes near F-I values." Maynard-Tao does not specify which tuple elements are prime.
+4. Prior art: no published work applies Maynard-Tao to F-I primes. Castillo et al. (2014) handle number fields but only positive-density subsequences.
 
-### 6.2 Simultaneous Norm Sieve in Z[sqrt(-2)]
+### 6.2 Simultaneous norm sieve in $\mathbb{Z}[\sqrt{-2}]$
 
-For p = 1 (mod 8), both p and p+2 are representable as $c^2 + 2d^2$. The twin condition becomes one equation on four variables: $c_2^2 + 2d_2^2 = c_1^2 + 2d_1^2 + 2$.
+For $p \equiv 1 \pmod 8$, both $p$ and $p+2$ are representable as $c^2 + 2d^2$. The twin condition becomes one equation in four variables: $c_2^2 + 2d_2^2 = c_1^2 + 2d_1^2 + 2$.
 
-- 14,770 twin pairs found on the constraint surface up to $10^7$
-- Mod-3 concentration: 95% of tuples filtered (only 4 of 81 survive)
-- Bilinear/trilinear structure available
-- Angular correlation detected (0.81) but **killed by adversarial review**: proximity effect, not twin-specific
+- 14,770 twin pairs on the constraint surface up to $10^7$.
+- Mod-3 concentration: 95% of tuples filtered; 4 of 81 residue classes survive.
+- Bilinear/trilinear structure available.
+- Angular correlation of 0.81 observed, but an adversarial control test identified it as a proximity effect (same correlation at $k=4, 6, 8, \ldots, 50$), not twin-specific.
 
-### 6.3 Shifted Convolution Decomposition
+### 6.3 Shifted convolution decomposition
 
-$S(N) = \sum r(n) \cdot r(n+2)$ has a known asymptotic ($0.251 \cdot N$). Twin primes contribute a fraction converging to $1.546 / (\log N)^2$. The extraction of the prime sub-sum requires the Mobius sign -- the parity barrier in this framework. The signed Mobius sum oscillates at $\sqrt{N}$ scale.
+$S(N) = \sum r(n) r(n+2)$ has a known asymptotic $0.251 \cdot N$. Twin primes contribute a fraction converging to $1.546 / (\log N)^2$. Extracting the prime sub-sum requires the Mobius sign: the parity barrier in this framing. The signed Mobius sum oscillates at scale $\sqrt{N}$.
 
-### 6.4 The Parity Barrier (8 Approaches, Same Wall)
+### 6.4 The parity barrier: eight approaches, one wall
 
-| # | Approach | Costume the wall wears |
-|---|----------|----------------------|
-| 1 | Standard sieves | Can't tell prime from almost-prime |
-| 2 | F-I sieve | Breaks parity for ONE prime only |
+| # | Approach | Form the obstruction takes |
+|---|----------|----------------------------|
+| 1 | Standard sieves | Cannot distinguish prime from almost-prime |
+| 2 | F-I sieve | Breaks parity for one prime only |
 | 3 | F-I + Polymath | Smooth moduli only |
-| 4 | Maynard-Tao k=2 | $M_2 = 4.98 < 8$ |
-| 5 | Hecke angular | Proximity effect |
+| 4 | Maynard-Tao $k=2$ | $M_2 = 4.98 < 8$ |
+| 5 | Hecke angular | Proximity effect, not twin-specific |
 | 6 | Shifted convolution | Mobius sign oscillation |
-| 7 | Representation count | Primes vs prime-squares |
-| 8 | $n^2 - 1$ factorization | Omega splits additively |
+| 7 | Representation count | Primes indistinguishable from prime squares |
+| 8 | $n^2 - 1$ factorisation | $\Omega$ splits additively |
 
-### 6.5 Multi-Ring Joint Representation
+### 6.5 Multi-ring joint representation
 
-Testing whether multiple quadratic rings provide a sharper prime detector: accuracy goes from 41.6% (one ring) to 45.3% (two rings). Diminishing returns. Squares of primes are "universal false positives" that survive all rings.
+Accuracy of a prime detector built from residue-class intersections in multiple quadratic rings: 41.6% (one ring), 45.3% (two rings). Diminishing returns. Squares of primes are universal false positives that survive all rings tested.
+
+### 6.6 Extended proximity control (2026-04)
+
+A later check (`scripts/proximity_decay.py`) extended the Hecke angular-correlation sweep to gaps $k = 2, 4, \ldots, 500$ and fitted a $1/\sqrt{k}$ decay curve on $k \geq 4$. The $k = 2$ residual is $+3 \times 10^{-4}$, giving $z = +0.17$. This confirms the earlier adversarial ruling: the Hecke angular correlation is a proximity effect with no twin-specific offset.
 
 ## 7. What Remains
 
-**For twin primes**: The parity barrier blocks all approaches tried. The fundamental obstacle is distinguishing prime from semiprime using multiplicative information only. No currently known technique bypasses this for two simultaneous primality conditions.
+For twin primes: the parity barrier blocks every approach tried. The underlying obstruction is distinguishing prime from semiprime using multiplicative information only. No currently known technique bypasses this for two simultaneous primality conditions.
 
-**For bounded gaps among F-I primes (Result A)**: Requires establishing BV at level 1/2 for the F-I sequence, which follows from [FI98] but has not been explicitly published as a Maynard-Tao input. The sparsity of the sequence ($N^{3/4}/\log N$) is a potential obstacle. If viable, gives gap $\leq 6$ near F-I values.
+For bounded gaps among F-I primes (Result A): requires BV at level $1/2$ for the F-I sequence. This follows from [FI98] but has not been published as a Maynard-Tao input. Sparsity ($N^{3/4}/\log N$) is a potential obstacle. If viable, gives gap $\leq 6$ near F-I values.
 
-**For conditional twin primes (Result B)**: The proof requires **one result**: level of distribution $\theta > 1/2$ for F-I primes at smooth moduli. All other components are either verified or standard.
+For conditional twin primes (Result B): a proof via this route needs level of distribution $\theta > 1/2$ for F-I primes at smooth moduli, and also requires addressing the two-layer flaw above (which smooth-moduli BV alone does not resolve).
 
-This is a genuine research program for a professional analytic number theorist. The computational evidence presented here provides:
+This is a research programme for an analytic number theorist. The computational evidence here provides:
 
-- **Triage**: The F-I subfamily approach is alive (growth rate matches, no obstructions found)
-- **Targeting**: Focus on $p+2$ twins in the best mod-30 classes
-- **Verification**: Main term, singular series, and Kloosterman bounds all confirmed numerically
-- **Confidence**: Equidistribution quality is excellent through $\theta = 0.45$ with no warning signs
+- Triage: the F-I subfamily is not ruled out (growth rate matches; no structural obstruction found to date).
+- Targeting: focus on $p+2$ twins, using the best mod-30 classes.
+- Verification: main term, singular series, and Kloosterman bounds all hold numerically.
+- Distribution: equidistribution quality is $\chi^2/\text{expected} = 1.02$ through $\theta = 0.45$ with no deterioration trend.
 
 ---
 
@@ -270,7 +274,7 @@ All scripts in `scripts/`, output in `output/`.
 |--------|---------|
 | `angular_distribution.py` | Task 1: Gaussian prime angles |
 | `fi_growth.py` | Task 2: F-I growth rate |
-| `fi_deep_dive.py` | Task 2b: Congruence sweet spots, asymmetry |
+| `fi_deep_dive.py` | Task 2b: Locally-enriched congruence classes; asymmetry |
 | `fi_singular_series.py` | Singular series verification |
 | `fingerprint.py` | Task 3: H-L accuracy across gaps |
 | `dual_ring_torus.py` | Tasks 4+5: Dual-ring torus |
@@ -293,5 +297,6 @@ All scripts in `scripts/`, output in `output/`.
 | `representation_count.py` | r(n) as twin detector (89% accuracy) |
 | `n_squared_minus_1.py` | Omega spectrum of twin products |
 | `joint_representation.py` | Multi-ring prime detection |
+| `proximity_decay.py` | Extended proximity sweep $k = 2, \ldots, 500$ |
 
 Data files in `output/`: `angular_data.npz`, `fi_data.npz`, `fi_deep_data.npz`, `fingerprint_data.npz`, `dual_ring_data.npz`, `binary_data.npz`, `level_of_dist_data.npz`.
